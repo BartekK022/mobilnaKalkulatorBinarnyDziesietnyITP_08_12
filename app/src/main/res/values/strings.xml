@@ -1,0 +1,20 @@
+<resources>
+    <string name="app_name">zadanieKalkulatorBinarnyMobilna_08_12</string>
+    <string-array name="System">
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+        <item></item>
+    </string-array>
+</resources>
