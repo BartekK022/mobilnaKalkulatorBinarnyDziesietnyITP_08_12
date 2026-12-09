@@ -1,6 +1,8 @@
 package com.example.zadaniekalkulatorbinarnymobilna_08_12;
 
 import android.os.Bundle;
+import android.view.View;
+import android.widget.AdapterView;
 import android.widget.Button;
 import android.widget.Spinner;
 import android.widget.TextView;
@@ -18,6 +20,7 @@ public class MainActivity extends AppCompatActivity {
     Button button0, button1, button2, button3, button4, button5, button6, button7, button8, button9, buttonA, buttonB, buttonC, buttonD, buttonE, buttonF;
 
     Button buttonPrzelicz;
+    int zSystemu = 10, naSystem = 10;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -42,7 +45,70 @@ public class MainActivity extends AppCompatActivity {
         buttonE = findViewById(R.id.button16);
         buttonF = findViewById(R.id.button17);
         textViewWynik = findViewById(R.id.textView);
+        buttonPrzelicz = findViewById(R.id.button18);
+        spinnerNa = findViewById(R.id.spinner2);
+        spinnerZ = findViewById(R.id.spinner);
+        Button[] buttons = new Button[]{button0, button1, button2, button3, button4, button5, button6, button7,
+                button8, button9, buttonA, buttonB, buttonC, buttonD, buttonE, buttonF};
+        spinnerZ.setOnItemSelectedListener(
+                new AdapterView.OnItemSelectedListener() {
+                    @Override
+                    public void onItemSelected(AdapterView<?> adapterView, View view, int i, long l) {
+                        for(int j = 0; j < 1+2; j++) {
+                            buttons[j].setEnabled(true);
+                        }
+                        for(int j = i + 2; j < buttons.length; j++) {
+                            buttons[j].setEnabled(false);
+                        }
+                    }
 
+                    @Override
+                    public void onNothingSelected(AdapterView<?> adapterView) {
+
+                    }
+                }
+        );
+        spinnerNa.setOnItemSelectedListener(
+                new AdapterView.OnItemSelectedListener() {
+                    @Override
+                    public void onItemSelected(AdapterView<?> adapterView, View view, int i, long l) {
+
+                    }
+
+                    @Override
+                    public void onNothingSelected(AdapterView<?> adapterView) {
+
+                    }
+                }
+        );
+        for(int i = 0; i < buttons.length; i++) {
+            int finalI = i;
+            buttons[i].setOnClickListener(
+                    new View.OnClickListener() {
+                        @Override
+                        public void onClick(View view) {
+                            if(textViewWynik.getText().toString().equals("0")){
+                                textViewWynik.setText("");
+                            }
+                            if(finalI < 10) {
+                                textViewWynik.setText(textViewWynik.getText().toString()+finalI);
+                            } else {
+                                textViewWynik.setText(textViewWynik.getText().toString()+ (char)(finalI+55));
+                            }
+                        }
+                    }
+            );
+        }
+        buttonPrzelicz.setOnClickListener(
+                new View.OnClickListener() {
+                    @Override
+                    public void onClick(View view) {
+                        int liczbaDziesietna = Kalkulator.zamianaNaDziesietny(textViewWynik.getText().toString(), zSystemu);
+                        String wynik = Kalkulator.zamianaZSystemuDziesietnego(liczbaDziesietna, naSystem);
+                        textViewWynik.setText(wynik);
+                    }
+                }
+        );
 
     }
 }
